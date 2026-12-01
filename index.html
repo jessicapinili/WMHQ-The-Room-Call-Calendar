@@ -583,7 +583,7 @@ const calendars = {
 /* ===== CALL CALENDAR =====
    MOCK-UP: these are a snapshot of your real calendar events.
    Once the four calendars are public and an API key is added, this list fills itself from Google Calendar. */
-const JOIN_URL = "#"; /* TODO: The Room meetups / live link */
+const JOIN_URL = "https://www.jessicapinili.com/products/communities/v2/womanmasteryhq/meetup-room/79ab405a-e647-495d-a0f6-6b0c813776a1"; /* Kajabi meetup room */
 const GCAL_KEY = "AIzaSyAJG_VzPCL0dZtPhu2BlB4NcXd6in2u8z4";
 let callEvents = [
   /* SAMPLE ONLY: placeholder dates for the visual. Replaced by the real calendar once connected. */
@@ -600,8 +600,8 @@ let calFilter=null, calView="grid";
 const tFmt=d=>d.toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"}).replace(" ","").toLowerCase();
 const bneFmt=d=>d.toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit",timeZone:"Australia/Brisbane"}).replace(" ","").toLowerCase();
 const gStamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-function gcalLink(e){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title)+"&dates="+gStamp(new Date(e.start))+"/"+gStamp(new Date(e.end))+"&details="+encodeURIComponent("Join the call: "+(e.join||JOIN_URL));}
-function icsLink(e){const b=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:"+gStamp(new Date(e.start)),"DTEND:"+gStamp(new Date(e.end)),"SUMMARY:"+e.title,"DESCRIPTION:Join the call: "+(e.join||JOIN_URL),"END:VEVENT","END:VCALENDAR"].join("\r\n");return "data:text/calendar;charset=utf-8,"+encodeURIComponent(b);}
+function gcalLink(e){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title)+"&dates="+gStamp(new Date(e.start))+"/"+gStamp(new Date(e.end))+"&details="+encodeURIComponent("Join the call: "+(JOIN_URL));}
+function icsLink(e){const b=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:"+gStamp(new Date(e.start)),"DTEND:"+gStamp(new Date(e.end)),"SUMMARY:"+e.title,"DESCRIPTION:Join the call: "+(JOIN_URL),"END:VEVENT","END:VCALENDAR"].join("\r\n");return "data:text/calendar;charset=utf-8,"+encodeURIComponent(b);}
 function evList(){return callEvents.filter(e=>!calFilter||e.type===calFilter).sort((a,b)=>a.start.localeCompare(b.start));}
 const callInfo = {
   live: `<p><b>What it is:</b> A free monthly live training for members of The Room.</p><p><b>Come live if you can.</b> You can ask questions as we go.</p>`
@@ -668,14 +668,14 @@ function showDetail(e){
   el.innerHTML=`<button class="x" aria-label="Close">&times;</button>
     ${(()=>{const nw=new Date(),st=new Date(e.start),en2=new Date(e.end);
       if(en2<=nw)return "";
-      if(nw>=new Date(st-15*60000))return `<div class="att top"><a class="att-join" href="${e.join||JOIN_URL}" target="_blank" rel="noopener"><i class="dot"></i>Join call now</a></div>`;
+      if(nw>=new Date(st-15*60000))return `<div class="att top"><a class="att-join" href="${JOIN_URL}" target="_blank" rel="noopener"><i class="dot"></i>Join call now</a></div>`;
       return `<div class="att top"><button id="attBtn" class="att-btn t-${e.highlight||e.type}" data-k="${evKey(e)}" aria-pressed="${iAttend(evKey(e))}"><span class="ac">&#10003;</span><span class="al">${iAttend(evKey(e))?"Attending":"Click if attending"}</span></button><span class="att-n" id="attCount">${countLabel(attendCount[evKey(e)]||0)}</span></div>`;})()}
     ${e.highlight==="newyear"?`<span class="tag newyear">✦ Welcome Back Call</span>`:e.highlight==="workshop"?`<span class="tag workshop">Bi-Annual Workshop</span>`:`<span class="tag ${e.type}">${covers[e.type].name}</span>`}
     <h4>${e.title}</h4>
     <div class="tz"><div><span>Your time</span>${d.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"})}, ${tFmt(d)} to ${tFmt(en)}</div>
     <div><span>Jess's time (Brisbane)</span>${d.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long",timeZone:"Australia/Brisbane"})}, ${bneFmt(d)} to ${bneFmt(en)}</div></div>
     ${infoFor(e)?`<div class="cinfo">${infoFor(e)}</div>`:""}
-    <div class="acts"><a class="primary" href="${e.join||JOIN_URL}" target="_blank" rel="noopener">Join the live training</a>
+    <div class="acts"><a class="primary" href="${JOIN_URL}" target="_blank" rel="noopener">Join the live training</a>
     <a href="${gcalLink(e)}" target="_blank" rel="noopener">Add to Google</a>
     <a href="${icsLink(e)}" download="wmhq-call.ics">Add to Apple / Outlook</a></div>`;
   el.querySelector(".x").onclick=()=>{el.hidden=true;selIdx=-1;document.querySelectorAll(".ev.sel").forEach(b=>b.classList.remove("sel"));};
@@ -695,7 +695,7 @@ function renderCal(){
     const cd=!live?(()=>{const dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);return "In "+(dd?dd+"d ":"")+hh+"h "+mm+"m";})():"";
     nc.classList.toggle("live",live);
     nc.innerHTML = live
-      ? `<span class="nl"><i class="dot"></i>Live now</span><a class="cd joinnow" href="${next.join||JOIN_URL}" target="_blank" rel="noopener">Join now &#8599;</a><span class="nt">${next.title}</span><span class="nw">Started ${tFmt(d)} your time, ends ${tFmt(new Date(next.end))}</span><span class="nh">Running late? Jump straight in.</span>`
+      ? `<span class="nl"><i class="dot"></i>Live now</span><a class="cd joinnow" href="${JOIN_URL}" target="_blank" rel="noopener">Join now &#8599;</a><span class="nt">${next.title}</span><span class="nw">Started ${tFmt(d)} your time, ends ${tFmt(new Date(next.end))}</span><span class="nh">Running late? Jump straight in.</span>`
       : `<span class="nl">Next call</span><span class="nt">${next.title}</span><span class="nw">${d.toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})}, ${tFmt(d)} your time</span><span class="cd">${cd}</span><span class="nh">Click to join or add to your calendar</span>`;
     nc.style.display="";nc.style.cursor="pointer";nc.onclick=ev=>{if(ev.target.closest(".joinnow"))return;showDetail(next);};}
   else nc.style.display="none";
